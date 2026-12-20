@@ -70,7 +70,3 @@ RockPaperScissors.exe
 
 > **Note:** The console color and screen-clearing commands use
 > `system("color")` and `system("cls")`, which are Windows-specific.
-
-## License
-
-No license has been specified for this project.
