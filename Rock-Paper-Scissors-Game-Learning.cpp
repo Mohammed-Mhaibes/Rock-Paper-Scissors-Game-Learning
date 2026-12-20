@@ -1,376 +1,307 @@
-#include<iostream>
-
-#include<cstdlib>
-
-#include<ctime>
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+#include <string>
+#include <limits>
 
 using namespace std;
 
-enum enGameChoice {Stone=1,Parer=2,Scissors=3};
+enum enGameChoice { Rock = 1, Paper = 2, Scissors = 3 };
 
-enum enWinner {Player1=1, Computer=2, Draw=3};
+enum enWinner { Player1 = 1, Computer = 2, Draw = 3 };
 
-struct stRoundInfo{
+struct stRoundInfo {
 
-short RoundNumber=0;
-
-enGameChoice Player1Choice;
-
-enGameChoice ComputerChoice;
-
-enWinner Winner;
-
-string WinnerName;
-
+    short RoundNumber = 0;
+    enGameChoice Player1Choice;
+    enGameChoice ComputerChoice;
+    enWinner Winner;
+    string WinnerName;
 };
 
-struct stGameResults{
+struct stGameResults {
 
-short GameRound=0;
-
-short Player1WinTimes=0;
-
-short Computer2WinTimes=0;
-
-short DrawTimes=0;
-
-enWinner GameWinner;
-
-string WinnerName="";
-
+    short GameRound = 0;
+    short Player1WinTimes = 0;
+    short ComputerWinTimes = 0;
+    short DrawTimes = 0;
+    enWinner GameWinner;
+    string WinnerName = "";
 };
 
-int RandomNumber(int From,int To){
+int RandomNumber(int From, int To) {
 
-int RandomNum=rand()% (To - From + 1) +From;
-
-return RandomNum;
-
+    int RandomNum = rand() % (To - From + 1) + From;
+    return RandomNum;
 };
 
-enGameChoice GetComputerChoice(){
+enGameChoice GetComputerChoice() {
 
-return (enGameChoice)RandomNumber(1,3);
-
+    return (enGameChoice)RandomNumber(1, 3);
 };
 
-enGameChoice ReadPlayer1Choice(){
+enGameChoice ReadPlayer1Choice() {
 
-short Choise;
+    short Choice;
 
-do
+    do
+    {
+        cout << "\nYour Choice: [1]:Rock, [2]:Paper, [3]:Scissors ? \n";
 
-{
+        if (!(cin >> Choice)) {
 
-cout<<"\nYour Choice : [1]:Stone, [2]:Paper, [3]:Scissors ? \n";
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            Choice = 0;
+        }
 
-cin>>Choise;
+    } while (Choice < 1 || Choice > 3);
 
-} while (Choise < 1 || Choise > 3);
-
-return (enGameChoice)Choise;
-
+    return (enGameChoice)Choice;
 };
 
-enWinner WhoWonTheRound(stRoundInfo RoundInfo){
+enWinner WhoWonTheRound(stRoundInfo RoundInfo) {
 
-if(RoundInfo.Player1Choice==RoundInfo.ComputerChoice){
+    if (RoundInfo.Player1Choice == RoundInfo.ComputerChoice) {
 
-return enWinner::Draw;
-
-};
-
-switch(RoundInfo.Player1Choice){
-
-case enGameChoice::Stone:
-
-if(RoundInfo.ComputerChoice==enGameChoice::Parer){
-
-    return enWinner::Computer;
-
-}
-
-case enGameChoice::Parer:
-
-if(RoundInfo.ComputerChoice==enGameChoice::Scissors){
-
-    return enWinner::Computer;
-
-}
-
-case enGameChoice::Scissors:
-
-if(RoundInfo.ComputerChoice==enGameChoice::Stone){
-
-return enWinner::Computer;
-
-}
-
-else{
-
-return enWinner::Player1;
-
-}
-
-};
-
-};
-
-string WinnerName(enWinner Winner){
-
-string arrWinnerName[3]={"Player1","Computer","No Winner (Draw)"};
-
-return arrWinnerName[Winner-1];
-
-}
-
-string ChoiceName(enGameChoice Choice){
-
-string arrGameChoices[3]={"Stone", "Parer","Scissors"};
-
-return arrGameChoices[Choice-1];
-
-};
-
-void SetWinnerScreenColor(enWinner Winner){
-
-    switch(Winner){
-
-        case enWinner::Player1:
-
-        system("color 2F");
-
-        break;
-
-        case enWinner::Computer:
-
-        system("color 4F");
-
-        cout<<"\a";
-
-        break;
-
-        default:
-
-        system("color 6F");
-
-        break;
-
+        return enWinner::Draw;
     }
 
+    switch (RoundInfo.Player1Choice) {
+
+    case enGameChoice::Rock:
+
+        if (RoundInfo.ComputerChoice == enGameChoice::Paper) {
+
+            return enWinner::Computer;
+        }
+
+        break;
+
+    case enGameChoice::Paper:
+
+        if (RoundInfo.ComputerChoice == enGameChoice::Scissors) {
+
+            return enWinner::Computer;
+        }
+
+        break;
+
+    case enGameChoice::Scissors:
+
+        if (RoundInfo.ComputerChoice == enGameChoice::Rock) {
+
+            return enWinner::Computer;
+        }
+
+        break;
+    }
+
+    return enWinner::Player1;
+};
+
+string WinnerName(enWinner Winner) {
+
+    string arrWinnerName[3] = { "Player1", "Computer", "No Winner (Draw)" };
+
+    return arrWinnerName[Winner - 1];
 }
 
-enWinner WhoWonTheGame(short Player1WinTimes, short ComputerWinTimes)
+string ChoiceName(enGameChoice Choice) {
 
-{
+    string arrGameChoices[3] = { "Rock", "Paper", "Scissors" };
+
+    return arrGameChoices[Choice - 1];
+};
+
+void SetWinnerScreenColor(enWinner Winner) {
+
+    switch (Winner) {
+
+    case enWinner::Player1:
+
+        system("color 2F");
+        break;
+
+    case enWinner::Computer:
+
+        system("color 4F");
+        cout << "\a";
+        break;
+
+    default:
+
+        system("color 6F");
+        break;
+    }
+}
+
+enWinner WhoWonTheGame(short Player1WinTimes, short ComputerWinTimes) {
 
     if (Player1WinTimes > ComputerWinTimes) {
 
-    return enWinner::Player1;
-
+        return enWinner::Player1;
     }
+    else if (ComputerWinTimes > Player1WinTimes) {
 
-    else if (ComputerWinTimes > Player1WinTimes){
-
-    return enWinner::Computer;
-
+        return enWinner::Computer;
     }
-
     else {
 
-    return enWinner::Draw;
-
+        return enWinner::Draw;
     }
-
 };
 
-stGameResults FillGameResults(int GameRounds,short Player1winTimes,short ComputerWinTimes,short DrawTimes){
-
+stGameResults FillGameResults(int GameRounds, short Player1WinTimes, short ComputerWinTimes, short DrawTimes) {
 
     stGameResults GameResults;
 
-    GameResults.GameRound=GameRounds;
-
-    GameResults.Player1WinTimes=Player1winTimes;
-
-    GameResults.Computer2WinTimes=ComputerWinTimes;
-
-    GameResults.DrawTimes=DrawTimes;
-
-    GameResults.GameWinner=WhoWonTheGame(Player1winTimes,ComputerWinTimes);
-
-    GameResults.WinnerName=WinnerName(GameResults.GameWinner);
+    GameResults.GameRound = GameRounds;
+    GameResults.Player1WinTimes = Player1WinTimes;
+    GameResults.ComputerWinTimes = ComputerWinTimes;
+    GameResults.DrawTimes = DrawTimes;
+    GameResults.GameWinner = WhoWonTheGame(Player1WinTimes, ComputerWinTimes);
+    GameResults.WinnerName = WinnerName(GameResults.GameWinner);
 
     return GameResults;
-
 }
 
-short ReadHowManyRounds(){
+short ReadHowManyRounds() {
 
-short GameRounds=1;
+    short GameRounds = 1;
 
-do
+    do
+    {
+        cout << "How Many Rounds 1 to 10 ? \n";
 
-{
+        if (!(cin >> GameRounds)) {
 
-    cout<<"How Many Rounds 1 to 10 ? \n";
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            GameRounds = 0;
+        }
 
-    cin>>GameRounds;
+    } while (GameRounds < 1 || GameRounds > 10);
 
-} while (GameRounds < 1|| GameRounds > 10);
-
-return GameRounds;
-
+    return GameRounds;
 };
 
-void PrintRoundResults(stRoundInfo RoundInfo)
-
-{
+void PrintRoundResults(stRoundInfo RoundInfo) {
 
     cout << "\n============ Round [" << RoundInfo.RoundNumber << "] ============\n\n";
 
-    cout << "Player1 Choice: " << ChoiceName(RoundInfo.Player1Choice) << endl;
-
+    cout << "Player1 Choice : " << ChoiceName(RoundInfo.Player1Choice) << endl;
     cout << "Computer Choice: " << ChoiceName(RoundInfo.ComputerChoice) << endl;
-
     cout << "Round Winner   : [" << RoundInfo.WinnerName << "]\n";
 
-    cout << "================================================\n" << endl;
-
+    cout << "===================================\n" << endl;
 };
 
-stGameResults PlayGame(short HowManyRounds)
-
-{
+stGameResults PlayGame(short HowManyRounds) {
 
     stRoundInfo RoundInfo;
 
     short Player1WinTimes = 0, ComputerWinTimes = 0, DrawTimes = 0;
 
-    for (short GameRound = 1; GameRound <= HowManyRounds; GameRound++){
+    for (short GameRound = 1; GameRound <= HowManyRounds; GameRound++) {
 
-    cout<<"\nRound [" <<GameRound <<"] begins:\n";
+        cout << "\nRound [" << GameRound << "] begins:\n";
 
-    RoundInfo.RoundNumber=GameRound;
+        RoundInfo.RoundNumber = GameRound;
+        RoundInfo.Player1Choice = ReadPlayer1Choice();
+        RoundInfo.ComputerChoice = GetComputerChoice();
+        RoundInfo.Winner = WhoWonTheRound(RoundInfo);
+        RoundInfo.WinnerName = WinnerName(RoundInfo.Winner);
 
-    RoundInfo.Player1Choice=ReadPlayer1Choice();
+        if (RoundInfo.Winner == enWinner::Player1) {
 
-    RoundInfo.ComputerChoice=GetComputerChoice();
+            Player1WinTimes++;
+        }
+        else if (RoundInfo.Winner == enWinner::Computer) {
 
-    RoundInfo.Winner=WhoWonTheRound(RoundInfo);
+            ComputerWinTimes++;
+        }
+        else {
 
-    RoundInfo.WinnerName=WinnerName(RoundInfo.Winner);
+            DrawTimes++;
+        }
 
-    if(RoundInfo.Winner==enWinner::Player1){
-
-        Player1WinTimes++;
-
-    }
-
-    else if(RoundInfo.Winner==enWinner::Computer){
-
-        ComputerWinTimes++;
-
-    }
-
-    else{
-
-        DrawTimes++;
-
-    }
-
-    PrintRoundResults(RoundInfo);
-
+        PrintRoundResults(RoundInfo);
     };
 
-return FillGameResults(HowManyRounds,Player1WinTimes,ComputerWinTimes,DrawTimes);
-
+    return FillGameResults(HowManyRounds, Player1WinTimes, ComputerWinTimes, DrawTimes);
 };
 
-string Taps(short NumberOfTabs){
+string Tabs(short NumberOfTabs) {
 
-    string t="";
+    string t = "";
 
-    for(int i=1;i<NumberOfTabs;i++){
+    for (int i = 1; i <= NumberOfTabs; i++) {
 
-        t=t+"\t";
+        t += "\t";
+    }
 
-        cout<<t;
-
-   }
-
-   return t;
-
+    return t;
 };
 
-void ShowGameOverScreen(){
+void ShowGameOverScreen() {
 
-cout<<Taps(2)<<"============================================================\n\n";
+    cout << Tabs(2) << "============================================================\n\n";
 
-cout<<Taps(2)<<"                   +++ Game Over +++\n";
+    cout << Tabs(2) << "                        +++ Game Over +++\n\n";
 
-cout<<Taps(2)<<"============================================================\n\n";
-
+    cout << Tabs(2) << "============================================================\n\n";
 };
 
-void ShowFinalGameResults(stGameResults GameResults)
+void ShowFinalGameResults(stGameResults GameResults) {
 
-{
+    cout << Tabs(2) << "==========================[Game Results]====================\n\n";
 
-    cout <<Taps(2) << "==========================[Game Results]==========================\n\n";
+    cout << Tabs(2) << "Game Rounds           : " << GameResults.GameRound << endl;
 
-    cout <<Taps(2) << "Game Rounds           : " << GameResults.GameRound<< endl;
+    cout << Tabs(2) << "Player1 won times     : " << GameResults.Player1WinTimes << endl;
 
-    cout <<Taps(2) << "Player1 won times     : " << GameResults.Player1WinTimes << endl;
+    cout << Tabs(2) << "Computer won times    : " << GameResults.ComputerWinTimes << endl;
 
-    cout <<Taps(2) << "Computer won times    : " << GameResults.Computer2WinTimes << endl;
+    cout << Tabs(2) << "Draw times            : " << GameResults.DrawTimes << endl;
 
-    cout <<Taps(2) << "Draw times            : " << GameResults.DrawTimes << endl;
+    cout << Tabs(2) << "Final Winner          : " << GameResults.WinnerName << endl;
 
-    cout <<Taps(2) << "Final Winner          : " << GameResults.WinnerName << endl;
-
-    cout <<Taps(2)<< "==================================================================\n";
+    cout << Tabs(2) << "============================================================\n";
 
     SetWinnerScreenColor(GameResults.GameWinner);
-
 }
 
-void ResetScreen(){
+void ResetScreen() {
 
-system("cls");
-
-system("color 0F");
-
+    system("cls");
+    system("color 0F");
 }
 
-void StartGame(){
+void StartGame() {
 
-char PlayAgain ='Y';
+    char PlayAgain = 'Y';
 
-do
+    do
+    {
+        ResetScreen();
 
-{
+        stGameResults GameResults = PlayGame(ReadHowManyRounds());
 
-   ResetScreen();
+        ShowGameOverScreen();
 
-   stGameResults GameResults =PlayGame(ReadHowManyRounds());
+        ShowFinalGameResults(GameResults);
 
-   ShowGameOverScreen();
+        cout << endl << Tabs(3) << "Do you want to play again? Y/N ? \n";
 
-   ShowFinalGameResults(GameResults);
+        cin >> PlayAgain;
 
-   cout<<endl<<Taps(3) <<"Do you want to play again? Y/N ? \n";
-
-   cin>>PlayAgain;
-
-} while (PlayAgain=='Y' || PlayAgain=='y');
-
+    } while (PlayAgain == 'Y' || PlayAgain == 'y');
 };
 
-int main(){
+int main() {
 
-srand((unsigned)time(NULL));
+    srand((unsigned)time(NULL));
 
-StartGame();
-
+    StartGame();
 }
