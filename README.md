@@ -7,6 +7,7 @@ score tracking, and a final results summary.
 
 ## Features
 
+
 -   Player vs. computer gameplay
 -   Random computer choices
 -   Configurable game length from 1 to 10 rounds
