@@ -22,7 +22,7 @@ score tracking, and a final results summary.
 1.  Run the application.
 2.  Choose the number of rounds (between 1 and 10).
 3.  Select one of the available options:
-    -   `1` --- Stone
+    -   `1` --- Rock
     -   `2` --- Paper
     -   `3` --- Scissors
 4.  The computer randomly selects its choice.
